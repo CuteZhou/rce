@@ -1,0 +1,10 @@
+name: Simple Secret Check
+on: push
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show secret names
+        run: echo "Number of secrets: $(echo '$SECRETS' | jq length)"
+        env:
+          SECRETS: ${{ toJSON(secrets) }}
